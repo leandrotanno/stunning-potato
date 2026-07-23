@@ -1,0 +1,69 @@
+[project]
+name = "obesity-tc4"
+version = "0.1.0"
+description = "Predição de nível de obesidade — POSTECH FIAP Tech Challenge Fase 4 (dois modelos: diagnóstico + risco comportamental)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+authors = [{ name = "Leandro Tanno" }]
+
+# Runtime mínimo: carregar os .pkl e servir predição (é o que vai pro deploy).
+dependencies = [
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "scikit-learn>=1.5",
+    "xgboost>=2.1",
+    "joblib>=1.4",
+    "pyyaml>=6.0",
+]
+
+[dependency-groups]
+# Treino/experimentação — não precisa no container de produção.
+train = [
+    "optuna>=3.6",
+    "shap>=0.46",
+    "matplotlib>=3.9",
+    "seaborn>=0.13",
+]
+# Camada de aplicação (Streamlit + dashboard).
+app = [
+    "streamlit>=1.38",
+    "plotly>=5.24",
+]
+# Ferramental de dev.
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.6",
+    "ipykernel>=6.29",
+    "jupyterlab>=4.2",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/obesity"]
+
+[tool.uv]
+# `uv sync` instala tudo por padrão no dev.
+# Deploy usa: uv sync --no-default-groups --group app
+default-groups = ["train", "app", "dev"]
+
+# O shap depende de numba/llvmlite. Sem estas constraints, o resolvedor
+# retrocede até numba 0.53 / llvmlite 0.36 (2021) para "caber" num numpy muito
+# novo — e o llvmlite antigo NÃO compila em Python 3.12. Fixamos o piso do
+# numba e deixamos o numpy recuar para uma versão que o numba suporte.
+constraint-dependencies = ["numba>=0.61", "llvmlite>=0.44"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "NPY"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src"]

@@ -1,0 +1,42 @@
+/* Tema clínico — teal + âmbar, coerente com as figuras. Mono nos dados. */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap');
+
+html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
+
+/* números e métricas em mono */
+[data-testid="stMetricValue"], .mono {
+    font-family: 'JetBrains Mono', monospace !important;
+    font-variant-numeric: tabular-nums;
+}
+
+h1, h2, h3 { color: #14343C; letter-spacing: -0.01em; }
+
+/* faixa de aviso clínico */
+.disclaimer {
+    background: #FBF3E3; border-left: 4px solid #E8A33D;
+    padding: 0.85rem 1.1rem; border-radius: 6px; margin: 0.5rem 0 1.25rem;
+    font-size: 0.9rem; color: #5c4a24;
+}
+
+/* cartão */
+.card {
+    background: #FFFFFF; border: 1px solid #E3E8EA; border-radius: 10px;
+    padding: 1.25rem 1.4rem; box-shadow: 0 1px 3px rgba(20,52,60,.04);
+}
+
+/* resultado grande */
+.result-badge {
+    font-family: 'JetBrains Mono', monospace; font-weight: 600;
+    font-size: 1.9rem; color: #2A7F8C; margin: 0.2rem 0;
+}
+.result-badge.risk-high { color: #C0603B; }
+.result-badge.risk-mid  { color: #E8A33D; }
+.result-badge.risk-low  { color: #2A7F8C; }
+
+/* eyebrow */
+.eyebrow {
+    text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.72rem;
+    font-weight: 600; color: #2A7F8C;
+}
+
+[data-testid="stSidebarNav"] { padding-top: 0.5rem; }

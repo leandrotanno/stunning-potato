@@ -1,0 +1,8 @@
+# Runtimes do projeto — mise cuida do toolchain, uv cuida das deps, just cuida das tasks.
+[tools]
+python = "3.12"
+uv = "latest"
+
+[env]
+# uv usa o python provido pelo mise, sem baixar outro.
+UV_PYTHON_PREFERENCE = "only-system"

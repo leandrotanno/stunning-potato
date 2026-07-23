@@ -1,0 +1,18 @@
+# Dependências de RUNTIME para o Streamlit Community Cloud.
+#
+# O Streamlit Cloud não usa uv/pyproject — ele instala a partir deste arquivo.
+# O ambiente de desenvolvimento continua gerido por uv (pyproject.toml + uv.lock).
+#
+# Regras:
+#  - versões alinhadas ao uv.lock e às que treinaram os .pkl (models/metadata.json),
+#    evitando InconsistentVersionWarning no unpickle;
+#  - `xgboost-cpu` no lugar de `xgboost`: idêntico para inferência, sem CUDA/NCCL (~200 MB);
+#  - sem optuna/shap/matplotlib: treino e figuras não rodam em produção.
+
+streamlit==1.59.1
+plotly==6.9.0
+pandas==3.0.3
+numpy==2.4.6
+scikit-learn==1.9.0
+xgboost-cpu==3.3.0
+joblib==1.5.3

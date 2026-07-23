@@ -1,0 +1,53 @@
+# Configuração central do projeto. Tudo que é "decisão" mora aqui, não no código.
+seed: 42
+
+paths:
+  raw: data/raw/Obesity.csv
+  interim: data/interim
+  processed: data/processed
+  models: models
+  reports: reports
+  figures: reports/figures
+
+target: Obesity
+
+split:
+  test_size: 0.2
+  stratify: true
+
+# --- Limpeza (Fase 1) ---
+# Ordinais numéricos que vêm com ruído decimal (dado sintético) e devem
+# ser arredondados pro inteiro mais próximo, conforme o dicionário de dados.
+round_to_int: [FCVC, NCP, CH2O, FAF, TUE]
+
+# --- Encoding (Fase 2) ---
+categorical_nominal: [Gender, family_history, FAVC, SMOKE, SCC, MTRANS]
+categorical_ordinal:
+  # ATENÇÃO: "no" precisa de aspas — YAML 1.1 interpreta no/yes/on/off como bool.
+  CAEC: ["no", "Sometimes", "Frequently", "Always"]
+  CALC: ["no", "Sometimes", "Frequently", "Always"]
+
+# --- Feature sets dos dois tracks ---
+# Track A (diagnóstico): tudo, inclusive antropometria. Na prática vira uma
+# "calculadora de IMC com diploma" (BMI ~ recalcula o rótulo). Cumpre o >75%.
+features_a:
+  numeric: [Age, Height, Weight, FCVC, NCP, CH2O, FAF, TUE, BMI]
+  categorical: [Gender, family_history, FAVC, SMOKE, SCC, MTRANS, CAEC, CALC]
+
+# Track B (risco comportamental): SEM Weight / Height / BMI. É o modelo
+# clinicamente útil — risco a partir de estilo de vida. Target reduzido
+# (binário / 3 classes) é definido na Fase 3.
+features_b:
+  numeric: [Age, FCVC, NCP, CH2O, FAF, TUE]
+  categorical: [Gender, family_history, FAVC, SMOKE, SCC, MTRANS, CAEC, CALC]
+
+# --- Modelagem (Fase 3) ---
+models:
+  track_a:
+    algo: xgboost
+  track_b:
+    algo: xgboost
+  optuna:
+    n_trials: 30
+    timeout: 300
+    metric: f1_macro

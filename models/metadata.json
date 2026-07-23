@@ -1,0 +1,136 @@
+{
+  "generated_at": "2026-07-10T01:33:52+00:00",
+  "seed": 42,
+  "versions": {
+    "python": "3.12.3",
+    "sklearn": "1.9.0",
+    "xgboost": "3.3.0",
+    "optuna": "4.9.0"
+  },
+  "tracks": {
+    "A": {
+      "track": "A",
+      "bakeoff": {
+        "Dummy": {
+          "f1_macro": 0.0412,
+          "f1_std": 0.0002,
+          "accuracy": 0.1684
+        },
+        "LogReg": {
+          "f1_macro": 0.8969,
+          "f1_std": 0.0247,
+          "accuracy": 0.9011
+        },
+        "RandomForest": {
+          "f1_macro": 0.9836,
+          "f1_std": 0.0063,
+          "accuracy": 0.9844
+        },
+        "XGBoost": {
+          "f1_macro": 0.9795,
+          "f1_std": 0.0079,
+          "accuracy": 0.9802
+        }
+      },
+      "optuna": {
+        "best_params": {
+          "n_estimators": 500,
+          "max_depth": 8,
+          "learning_rate": 0.2975261995001501,
+          "subsample": 0.9974940948490247,
+          "colsample_bytree": 0.6032164883114317,
+          "min_child_weight": 6,
+          "reg_lambda": 0.001301403184002157
+        },
+        "best_cv_f1_macro": 0.9845,
+        "n_trials": 30
+      },
+      "test": {
+        "accuracy": 0.988,
+        "f1_macro": 0.9876
+      },
+      "n_features": 17,
+      "classes": [
+        "Insufficient_Weight",
+        "Normal_Weight",
+        "Obesity_Type_I",
+        "Obesity_Type_II",
+        "Obesity_Type_III",
+        "Overweight_Level_I",
+        "Overweight_Level_II"
+      ],
+      "per_class_f1": {
+        "Insufficient_Weight": 0.99,
+        "Normal_Weight": 0.991,
+        "Obesity_Type_I": 0.993,
+        "Obesity_Type_II": 0.992,
+        "Obesity_Type_III": 1.0,
+        "Overweight_Level_I": 0.972,
+        "Overweight_Level_II": 0.975
+      },
+      "artifact": "track_a.pkl"
+    },
+    "B": {
+      "track": "B",
+      "bakeoff": {
+        "Dummy": {
+          "f1_macro": 0.0412,
+          "f1_std": 0.0002,
+          "accuracy": 0.1684
+        },
+        "LogReg": {
+          "f1_macro": 0.546,
+          "f1_std": 0.044,
+          "accuracy": 0.5734
+        },
+        "RandomForest": {
+          "f1_macro": 0.7862,
+          "f1_std": 0.0174,
+          "accuracy": 0.7945
+        },
+        "XGBoost": {
+          "f1_macro": 0.7783,
+          "f1_std": 0.0209,
+          "accuracy": 0.7873
+        }
+      },
+      "optuna": {
+        "best_params": {
+          "n_estimators": 700,
+          "max_depth": 6,
+          "learning_rate": 0.02323814019363134,
+          "subsample": 0.9017210979401588,
+          "colsample_bytree": 0.7042471457339912,
+          "min_child_weight": 2,
+          "reg_lambda": 0.014602437534576419
+        },
+        "best_cv_f1_macro": 0.7933,
+        "n_trials": 30
+      },
+      "test": {
+        "accuracy": 0.7871,
+        "f1_macro": 0.7802
+      },
+      "n_features": 14,
+      "classes": [
+        "Insufficient_Weight",
+        "Normal_Weight",
+        "Obesity_Type_I",
+        "Obesity_Type_II",
+        "Obesity_Type_III",
+        "Overweight_Level_I",
+        "Overweight_Level_II"
+      ],
+      "per_class_f1": {
+        "Insufficient_Weight": 0.86,
+        "Normal_Weight": 0.564,
+        "Obesity_Type_I": 0.773,
+        "Obesity_Type_II": 0.896,
+        "Obesity_Type_III": 0.985,
+        "Overweight_Level_I": 0.679,
+        "Overweight_Level_II": 0.705
+      },
+      "artifact": "track_b.pkl"
+    }
+  }
+}

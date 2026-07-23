@@ -1,0 +1,55 @@
+========================================================================
+POSTECH FIAP — TECH CHALLENGE FASE 4 (DATA ANALYTICS)
+Predição de Nível de Obesidade — Sistema de Apoio à Decisão Clínica
+========================================================================
+
+Aluno: Leandro Tanno
+
+------------------------------------------------------------------------
+LINKS DA ENTREGA
+------------------------------------------------------------------------
+
+1) Aplicação preditiva (Streamlit)
+   >> <COLE_AQUI_A_URL_DO_APP>
+   Ex.: https://<seu-app>.streamlit.app
+        (hospedado no Streamlit Community Cloud)
+
+2) Painel analítico (Dashboard)
+   >> <COLE_AQUI_A_URL_DO_APP>/dashboard
+   Obs.: o dashboard é a 3ª página do mesmo app. A URL acima abre direto
+   nele. Se preferir um link separado no rubric, é a mesma aplicação.
+
+3) Repositório GitHub (código completo)
+   >> <COLE_AQUI_A_URL_DO_REPO>
+   Ex.: https://github.com/<seu-usuario>/obesity-tc4
+
+------------------------------------------------------------------------
+RESUMO TÉCNICO (para referência do avaliador)
+------------------------------------------------------------------------
+
+Pipeline de ML completo com feature engineering e treinamento:
+  - Limpeza determinística, encoding sem vazamento (ColumnTransformer
+    fitado apenas no treino, dentro de Pipeline).
+  - Dois modelos XGBoost afinados com Optuna:
+      * Track A (diagnóstico, com antropometria):  98,8% acurácia (teste)
+      * Track B (risco comportamental, sem peso/altura): 78,7% (teste)
+    Ambos acima da meta de 75%.
+
+Deploy: aplicação Streamlit com 3 páginas (Diagnóstico, Triagem de
+Risco, Dashboard analítico).
+
+Diferencial metodológico: a base (UCI #544) é ~77% sintética (SMOTE) e o
+rótulo é o IMC bucketizado — ambos documentados e comprovados no estudo.
+Por isso a separação em dois modelos, com ressalvas clínicas explícitas.
+
+------------------------------------------------------------------------
+COMO RODAR LOCALMENTE
+------------------------------------------------------------------------
+
+  mise install          # Python 3.12 + uv
+  just setup            # instala dependências
+  just data             # limpa dados + deriva features
+  just train            # treina Track A e Track B
+  just evaluate         # métricas + figuras
+  just explain          # SHAP do Track B
+  just app              # sobe o app em http://localhost:8501

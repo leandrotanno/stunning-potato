@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.ipynb_checkpoints/
+
+# uv
+# (uv.lock É versionado — reprodutibilidade)
+
+# Dados e artefatos (grandes / gerados)
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/Obesity.csv
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+# modelos versionados (12MB) para o app rodar em clone limpo / Streamlit Cloud
+# models/*.pkl
+# figuras versionadas para o dashboard renderizar em clone limpo
+# reports/figures/*.png
+
+# Streamlit / ambiente
+.streamlit/secrets.toml
+.env
+
+# Ferramentas
+.ruff_cache/
+.pytest_cache/
