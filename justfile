@@ -47,6 +47,3 @@ fmt:
     uv run ruff format src tests app
     uv run ruff check --fix src tests app
 
-# build da imagem docker pro deploy (VPS / Traefik / Dokploy)
-docker-build:
-    docker build -f deploy/Dockerfile -t obesity-tc4 .
